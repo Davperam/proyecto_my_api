@@ -132,7 +132,7 @@ def delete_movie(id:int):
     return JSONResponse(content={'message': 'Se ha eliminado la pelicula'})
 
 
-@app.get("/", tags=['inicio'])
+""" @app.get("/", tags=['inicio'])
 def read_root():
     return HTMLResponse(
         '<h2>Hola mundo</h2>' \
@@ -141,4 +141,4 @@ def read_root():
         '<p>' + str(get_movies()[0]['year']) + '</p>' \
         '<p>' + str(get_movies()[0]['rating']) + '</p>' \
         '<p>' + str(get_movies()[0]['category']) + '</p>' \
-    )
+    ) """
