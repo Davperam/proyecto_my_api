@@ -1,6 +1,6 @@
 from fastapi import Depends, FastAPI, Body, Path, Query, Request, HTTPException
 
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, FileResponse
 from pydantic import BaseModel, Field
 from typing import Optional
 from user_jwt import createToken, validateToken
@@ -132,13 +132,6 @@ def delete_movie(id:int):
     return JSONResponse(content={'message': 'Se ha eliminado la pelicula'})
 
 
-""" @app.get("/", tags=['inicio'])
+@app.get("/", tags=['inicio'])
 def read_root():
-    return HTMLResponse(
-        '<h2>Hola mundo</h2>' \
-        '<p>' + str(get_movies()[0]['title']) + '</p>' \
-        '<p>' + str(get_movies()[0]['overview']) + '</p>' \
-        '<p>' + str(get_movies()[0]['year']) + '</p>' \
-        '<p>' + str(get_movies()[0]['rating']) + '</p>' \
-        '<p>' + str(get_movies()[0]['category']) + '</p>' \
-    ) """
+    return FileResponse("frontend/index.html")
